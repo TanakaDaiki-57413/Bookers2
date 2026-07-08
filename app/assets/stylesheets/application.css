@@ -34,3 +34,8 @@ tr td {
 .border-none {
   border: none;
 }
+
+#show_star img {
+  width: 15px;
+  height: 15px;
+}

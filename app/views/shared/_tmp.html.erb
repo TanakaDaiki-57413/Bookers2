@@ -65,7 +65,18 @@
       <%=f.text_field :title ,class:"form-control"%><br>
       <%=f.label :Opinion %><br>
       <%=f.text_area :body ,class:"form-control "%><br>
-      <%=f.submit "Create Book",class:"btn btn-success fs-7"%>
+
+
+      <div id="post_raty" 
+          data-star-on="<%= asset_path('star-on.png') %>"
+          data-star-off="<%= asset_path('star-off.png') %>"
+          data-star-half="<%= asset_path('star-half.png') %>">
+        Rate
+      </div>
+
+      <%=f.submit "Create Book",class:"btn btn-success fs-7 mt-3"%>
+       
+
     <%end%>
   </div>
 </div>
