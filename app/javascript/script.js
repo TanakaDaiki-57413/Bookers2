@@ -23,4 +23,21 @@ document.addEventListener("turbo:load", () => {
       starHalf: showElem.dataset.starHalf,
     }).init();
   }
+
+  // const bookId = document.querySelector("#get_book_id");
+  // console.log(bookId.dataset.id);
+  // const bookData = JSON.parse(bookId.dataset.id);
+  const indexStar = document.querySelectorAll("#index_star");
+
+  if (indexStar) {
+    indexStar.forEach((element) => {
+      new Raty(element, {
+        readOnly: true,
+        score: Number(element.dataset.score),
+        starOn: element.dataset.starOn,
+        starOff: element.dataset.starOff,
+        starHalf: element.dataset.starHalf,
+      }).init();
+    });
+  }
 });

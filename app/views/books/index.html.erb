@@ -45,7 +45,13 @@
                   <p>コメント数：<%= book.book_comments.count %></p>
                 </td>
                 <td>
-                  <p>閲覧数：<%= book.view_counts.pick(:view_count) %></p>
+                  <%# <p>閲覧数：book.view_counts.pick(:view_count)</p> %> 
+                  <div id="index_star"
+                    data-score="<%= book.score %>"
+                    data-star-on="<%= asset_path('star-on.png') %>"
+                    data-star-off="<%= asset_path('star-off.png') %>"
+                    data-star-half="<%= asset_path('star-half.png') %>">
+                  </div>
                 </td>
               </tr>
             <%end%>
