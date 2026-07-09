@@ -46,8 +46,10 @@ class BooksController < ApplicationController
   end
 
   def create
+    tag = Tag.find_or_create_by(name: params[:tag_name])
     @new_book = Current.user.books.new(book_params)
-    
+    @new_book.tag = tag
+
     if @new_book.save
       flash[:notice] = "You have created book successfully."
       redirect_to book_path(@new_book.id)
@@ -80,7 +82,7 @@ class BooksController < ApplicationController
   private
 
   def book_params
-    params.require(:book).permit(:title, :body, :score)
+    params.require(:book).permit(:title, :body, :score, :tag)
   end
 
   def is_matching_book

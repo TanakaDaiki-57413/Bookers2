@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_07_08_073354) do
+ActiveRecord::Schema[8.1].define(version: 2026_07_09_085359) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.bigint "blob_id", null: false
     t.datetime "created_at", null: false
@@ -53,9 +53,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_08_073354) do
     t.string "body"
     t.datetime "created_at", null: false
     t.integer "score"
+    t.integer "tag_id"
     t.string "title"
     t.datetime "updated_at", null: false
     t.integer "user_id"
+    t.index ["tag_id"], name: "index_books_on_tag_id"
     t.index ["user_id"], name: "index_books_on_user_id"
   end
 
@@ -110,6 +112,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_08_073354) do
     t.index ["user_id"], name: "index_sessions_on_user_id"
   end
 
+  create_table "tags", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "name"
+    t.datetime "updated_at", null: false
+  end
+
   create_table "user_rooms", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.integer "room_id", null: false
@@ -141,6 +149,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_08_073354) do
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "book_comments", "books"
   add_foreign_key "book_comments", "users"
+  add_foreign_key "books", "tags"
   add_foreign_key "books", "users"
   add_foreign_key "chats", "rooms"
   add_foreign_key "chats", "users"

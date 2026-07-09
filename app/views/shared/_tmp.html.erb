@@ -65,6 +65,10 @@
       <%=f.text_field :title ,class:"form-control"%><br>
       <%=f.label :Opinion %><br>
       <%=f.text_area :body ,class:"form-control "%><br>
+      
+      <%= label_tag :tag_name, "Tag" %><br>
+      <%= text_field_tag :tag_name, nil, class: "form-control" %><br>
+
 
 
       <div id="post_raty" 

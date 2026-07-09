@@ -1,0 +1,33 @@
+<h1>Books Search for <%= @tag_keyword %></h1>
+
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>image</th>
+      <th>Title</th>
+      <th>Opinion</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @books.each do |book| %>
+      <tr>
+        <td><%=image_tag book.user.get_profile_image(50,50)%></td>
+        <td><%=book.title%></td>
+        <td><%=book.body%></td>
+        <td><%=link_to book.tag.name ,tag_search_path(tag_keyword:book.tag.name)%></td>
+        <td><%= render "favorites/favorite_btn" ,book:book%></td>
+        <td class="col-md-3"><p>コメント数：<%= book.book_comments.count %></p></td>
+
+        <td>
+          <div id="index_star"
+            data-score="<%= book.score %>"
+            data-star-on="<%= asset_path('star-on.png') %>"
+            data-star-off="<%= asset_path('star-off.png') %>"
+            data-star-half="<%= asset_path('star-half.png') %>">
+          </div>
+        </td>
+      </tr>
+    <%end%>
+  </tbody>
+</table>

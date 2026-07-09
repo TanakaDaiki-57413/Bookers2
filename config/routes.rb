@@ -16,6 +16,7 @@ Rails.application.routes.draw do
   end
 
   get "/search" => "searches#search"
+  get "/tag_search" => "searches#tag_search"
 
 
   get "/users/:id/follow_list", to: "users#follow_list", as: :follow_list

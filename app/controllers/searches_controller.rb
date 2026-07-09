@@ -10,6 +10,13 @@ class SearchesController < ApplicationController
     end
   end
 
+  def tag_search
+    @tag_keyword = params[:tag_keyword]
+    tag_q = Tag.ransack(name_eq: params[:tag_keyword]).result
+    @books = Book.where(tag_id:tag_q)
+
+  end
+
 
   private
   def user_result(match)
