@@ -2,8 +2,21 @@ class BooksController < ApplicationController
   before_action :is_matching_book, only: [:edit, :update]
   def index
     @new_book = Book.new
-    @books = Book.popular_in_last_week
     @user = Current.user
+
+    if params[:order_id]
+      order_id = params[:order_id].to_i
+
+      if order_id == 1
+        @books = Book.order(created_at: :desc)
+      elsif order_id == 2
+        @books = Book.order(score: :desc)
+      elsif order_id == 3
+        @books = Book.popular_in_last_week
+      end
+    else
+      @books = Book.all
+    end
     
     @books.each do |book|
       if book.view_counts.empty?
